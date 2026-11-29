@@ -4,6 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cambridge Mathematics Lecture Notes | Finley Cooper</title>
+    <script>
+        (function () {
+            function isIPad() {
+                return (
+                    // 1. Standard check for older iPads (iOS 12 and below) or Chrome on iPad
+                    /iPad/.test(navigator.userAgent) ||
+                    // 2. Modern iPads (iPadOS 13+) spoofing a Mac with a touchscreen
+                    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+                );
+            }
+
+            if (isIPad()) {
+                document.cookie = "blocking=true; path=/; max-age=31536000; SameSite=Lax";
+            }
+
+            var isBlocked = document.cookie.split(";").some(function (cookie) {
+                return cookie.trim() === "blocking=true";
+            });
+
+            if (isBlocked) {
+                document.documentElement.style.display = "none";
+                document.addEventListener("DOMContentLoaded", function () {
+                    document.open();
+                    document.write("not allowed");
+                    document.close();
+                });
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>

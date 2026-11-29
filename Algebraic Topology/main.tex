@@ -1616,7 +1616,7 @@ Thus $ h_\bullet $ is a chain homotopy from $ \iota_\bullet \circ r_\bullet $ to
   \[
     H_n(\Delta^n) = \begin{cases}
 	    \Z & i = 0\\
-	    0 \text{otherwise}
+	    0 & \text{otherwise}
     \end{cases}
   \]
 \end{corollary}
@@ -1626,23 +1626,293 @@ Thus $ h_\bullet $ is a chain homotopy from $ \iota_\bullet \circ r_\bullet $ to
 \begin{corollary}
   Let $ K $ be the set of all proper faces of $ \Delta^n $, so $ K $ is a simplicial sphere. Then for $ n \ge 2 $
   \[
-    H_n(K) = \begin{cases}
-	    \Z & \ \text{or} \ n -1 \\
+    H_i(K) = \begin{cases}
+	    \Z & \ \text{if}\  i =0 \text{ or}\ n -1 \\
 	    0 & \text{otherwise}
     \end{cases}.
   \]
 \end{corollary}
 \begin{proof}
-	comming soon...
+	Note that $ K $ is the $ k $-skeleton of $ \Delta^n $. So if we choose an ordering of vertices and identify $ C_i(K)\cong \Z^{i-\text{simplies in}\ K} $ this is the same as for $ C_i(\Delta^n) $ so we get that $ C_1(K) = C_1(\Delta^n) $ whenever $ i\le n-1 $. By a similar argument, the differential $ d_i $ is also the same for $ i\le n-1 $. So we get that $ H_1(K)\cong H_i(\Delta^n) $ for $ i\le n-1 $.\par
+	Clearly $ C_n(K) = 0 $ so $ H_n(K) = 0 $ and $ K $ is path-connected so $ H_0(K) = \Z $. It remains to consider $ H_{n-1}(K) $. \par
+	Consider the differential $ d_{n-1}\circ d_n: C_n(K) \to C_{n-1}(K) \to C_{n-2}(K) $. We have that $ H_{n-1}(\Delta^n) = 0 $, $ \ker d_{n-1} = \ima d_n $ in $ \Delta^n $ so $ \ima d_n\cong \Z $. We have that 
+	\[
+		H_{n-1}(K) \cong \ker d_{n-1} \cong \Z
+	\]
+	since $ d_{n-1} $ is the same in $ \Delta^n $ and $ K $.
   \end{proof}
+\begin{lemma}
+  For any simplicial complex $ K $, we have that
+  \[
+	  H_0(K) \cong \Z^{\pi_0(|K|)}.
+  \]
+\end{lemma}
+\begin{proof}
+  Every path component of $ |K| $ contains some simplex, and hence since it is closed by taking faces, must contain some vertex. Also we have that
+  \[
+	  H_0(K) \cong \frac{\Z^{V_K}}{\ima d_1}.
+  \]
+  Now if vertices $ v,w\in V_K $ lie in the same path-component of $ |K| $, then we can choose a path $ v $ to $ w $. By the simplicial approximation theorem, this path can be approximated by a simplicial map. The domain of the path is the interval, hence its barycentric subdivison is just a line with vertices on it. This is equivalent so saying we have a sequence $ v = v_0,\dots, v_n = w $ in $ V_K $ such that each adjacent vertices span a $ 1 $-simplex in $ K $. So $ v_i $ and $ v_{i+1} $ are the starting point and end point for some $ 1 $-simplex $ e_i $. So $ e_i = [v_i,v_{i+1}] $ hence $ d_ie_i = [v_{i+1}] - [v_i] $. So $ [v_i] = [v_{i+1}] $ in $ H_0(K) $ hence it follows that $ [v] = [w] $ in $ H_0(K) $. Therefore 
+  \[
+	  H_0(K) \cong \frac{\Z^{V_K}}{\ima d_1}\cong \Z^{\pi_0(|K|)}.
+  \]
+\end{proof}
 
+\subsection{The Mayer-Vietoris Sequence}
+\begin{definition}
+	(Exact) We say that
+	\[
+		A\xrightarrow{f} B\xrightarrow{g}C
+	\]
+	is \textit{exact} at $ B $ if $ \ker g= \ima f$ and a sequence is exact if it is exact at every abelian group.
+\end{definition}
+\begin{definition}
+	(Short Exact Sequence) A \textit{short exact sequence} of abelian groups is an exact sequence 
+	\[
+		0\xrightarrow{} A \xrightarrow{f} B \xrightarrow{g} C\xrightarrow {}0
+	\]
+\end{definition}
+\begin{definition}
+	(Short Exact Sequence of Chain Complexes) A \textit{short exact sequence of chain complexes} is a collection of chain maps $ i_\bullet: A_\bullet \to B_\bullet $ and $ j_\bullet: B_\bullet \to C_\bullet $ where for each $ n $
+	\[
+		0\xrightarrow{} A_n\xrightarrow{i_n} B_n\xrightarrow{j_n} C_n\xrightarrow {}0
+	\]
+	is a short exact sequence of abelian groups.
+\end{definition}
+We want to relate the homologies of the abelian groups in our exact sequence. We will start will the following theorem.
+\begin{theorem}
+	(Snake Lemma) Let
+	\[
+		0 \xrightarrow{} A_\bullet\xrightarrow{i_\bullet}B_\bullet \xrightarrow{j_\bullet} C_\bullet \xrightarrow{} 0
+	\]
+	be a short exact sequence of chain complexes. Then there are natural homomorphisms $ \partial_n: H_n(C_\bullet) \to H_{n-1}(A_\bullet) $ so that the sequence 
+\[
+\begin{tikzcd}
+  \cdots \arrow[r, "\partial_*"]
+    & H_n(A_\bullet) \arrow[r, "i_*"]
+    & H_n(B_\bullet) \arrow[r, "j_*"]
+      \arrow[d, phantom, ""{coordinate, name=Z}]
+    & H_n(C_\bullet)
+      \arrow[dll, "\partial_*", rounded corners,
+        to path={ -- ([xshift=2ex]\tikztostart.east)
+                  |- (Z) [near end]\tikztonodes
+                  -| ([xshift=-2ex]\tikztotarget.west)
+                  -- (\tikztotarget)}] \\
+  & H_{n-1}(A_\bullet) \arrow[r, "i_*"]
+    & H_{n-1}(B_\bullet) \arrow[r, "j_*"]
+    & H_{n-1}(C_\bullet) \arrow[r]
+    & \cdots
+\end{tikzcd}
+\]
+is exact.
+\end{theorem}
+\begin{proof}
+	We will prove this by diagram chasing. Consider the following diagram which commutes from the definition of the chain maps.
+	\[
+\begin{tikzcd}[column sep=large]
+  0 \arrow[r]
+    & A_n \arrow[r, "i_n"] \arrow[d, "d"']
+    & B_n \arrow[r, "j_n"] \arrow[d, "d"']
+    & C_n \arrow[r] \arrow[d, "d"]
+    & 0 \\
+  0 \arrow[r]
+    & A_{n-1} \arrow[r, "i_{n-1}"']
+    & B_{n-1} \arrow[r, "j_{n-1}"']
+    & C_{n-1} \arrow[r]
+    & 0
+\end{tikzcd}
+\]
+First we will construct $ \partial_* $. Take $ [x]\in H_n(C_\bullet) $ represented by a cycle $ x\in C_n $. Since $ j_n $ is surjective, take $ y $ such that $ j_n(y) = x $. Consider $ d_ny\in B_{n-1} $. So
+	\[
+		j_{n-1}(d_ny) = d_n(j_ny) = d_nx = 0
+	\]
+	from going from $ B_n $ to $ C_{n-1} $ in the diagram and using the fact that $ x $ is a cycle. This gives that $ d_n y \in \ker j_{n-1} = \ima i_{n-1} $. So $ d_ny = i_{n-1}(z) $ for some $ z\in A_{n-1} $. Now $ i_{n-2}(d_{n-1}z)=d_{n-1}(i_{n-1}z) = d_{n-1}\circ d_n y = 0$. Hence $ z $ is a cycle, so it defines a homology class $ [z]\in H_{n-1}(A_\bullet) $ and this defines $ \partial_* $.\par
+	Now we show that $ \partial_* $ is well-defined. Suppose that $ x,x'\in Z_n(C_\bullet) $ such that $ [x] = [x'] $, so $ x-x' = d_{n+1}a $, for $ a\in C_{n+1} $. Proceed as in the previous step so we get $ y'\in B_n $. $ j_{n-1} $ is surject, so we get a $ b\in B_{n+1} $ such that $ j_{n+1}(b) = a $ hence 
+	\[j_n(y-y') = x-x'=d_{n+1}a=d_{n+1}j_{n+1}b=j_nd_{n+1}b \].
+	By exactness, $ y-y' = d_{n+1}b + i_n(c) $ for some $ c\in A_n $. Thus
+	\[
+		d_ny-d_ny' = d_ni_n(c) = i_{n-1}d_n(c).
+	\]
+	so by injectivity of $ i_{n-1} $ we get that $ z-z' = d_n(c) $. Thus $ [z] = [z']\in H_{n-1}(A_\bullet) $.
+	\par
+	We can see that $ \partial_* $ is a homomorphism since  given $ [x],[x']\in H_n(C_\bullet) $ we can choose $ y+y' $ as the lift to $ B_n $ of $ x+x'\in C_n $. So $ \partial_n([x+x']) = [z+z'] $ and $ \partial_* $ is a homomorphism.
+	\par
+	We're left to show the sequence is exact. We'll start at $ H_n(C_\bullet) $. Let $ [x]\in \ima j_* $. Write $ x=  j_n(y) $ where $ y\in B_n $ a cycle. So 
+	\[
+		\partial_n([x]) = [\text{preimage of } d_ny ] = 0
+	\]
+	so $ [x]\in \ker\partial_n $. Let $ [x]\in \ker \partial_n $. Write $ z= d_nt$ for $ t\in A_n $. We have that
+	\[
+	  j_n(y-i_n(t)) =x
+	\]
+	so
+	\[
+		d_n(y-i_n(t)) = d_ny - i_{n-1}d_nt = d_ny - i_{n-1}z = 0
+	\]
+	by the way we choose $ z $. So $ y-i_{n}t $ is a cycle and $ [x] = j_*([y-i_n(t)]) $ so $ [x]\in \ima j_* $.
+	\par
+	Exactness at $ H_n(A_\bullet) $. Let $ \partial_*[x] =[z] $. Then $ i_n(x) = d_ny $. So $ [i_n(x)] = 0 $ so $ i_*([x]) = 0 $. Thus $ \ima\partial_*\subset \ker i_* $. Let $ z $ be a cycle so that $ i_*([z]) = 0 $ so $ d_{n+1}(y) = i_n(z) $. Then
+	\[
+		d_{n+1}j_{n+1}(y) = j_n d_{n+1} y = j_n i_n y  =0
+	\]
+	by exactness. So $ j_{n+1}(y) $ is a cycle, so $ \partial_*([j_{n+1}(y)]) = [z] $ and $ \ima \partial_* \supset \ker i_* $.
+	\par
+	Finally we just have to show exactness at $ H_n(B_\bullet) $. It is clear that $ \ima i_*\subset \ker j_* $ since $ j_n\circ i_n = 0 $. Let $ y $ be a cycle so that $ j_*([y]) = 0 $ so $ j_n(y) =  d_{n+1}a$ for some $ a\in C_{n+1} $. Let $ b\in B_{n+1} $ such that $ j_{n+1}(b) = a $. Then
+	\[
+		j_n(y-d_{n+1}(b)) = d_{n+1}a - d_{n+1}(j_{n+1}(b)) = 0
+	\]
+	and so $ y-d_{n-1}b = i_n(t) $ for some $ t\in A_n $. Since $ y $ is a cycle so is $ i_n(t) $ and as $ i_n $ is injective it follows that $ t $ is a cycle. But then $ i_*([t]) = [y-d_{n+1}b] = [y] $ so $ \ima i_* \supset \ker j_* $. Hence the sequence is exact and this concludes the proof.
+\end{proof}
+\begin{theorem}
+	(Mayer-Vietoris) Let $ K $ be a simplicial complex and $ M,N\subset K $ subcomplexes such that $ K = M\cup N $ and $ L = N \cap M $. We can write
+	\[
+\begin{tikzcd}
+  L \arrow[r, hook, "j"] \arrow[d, hook, "i"']
+    & N \arrow[d, hook, "l"] \\
+  M \arrow[r, hook, "k"']
+    & K
+\end{tikzcd}
+\]
+for the inclusion maps between these simplicial complexes. Then there are natural homomorphisms $ \partial_*: H_n(K) \to H_{n-1}(L) $ such that the chain
+\[
+\begin{tikzcd}[column sep=3em]
+  \cdots \arrow[r, "\partial_*"]
+    & H_n(L) \arrow[r, "i_*+j_*"]
+    & H_n(M) \oplus H_n(N) \arrow[r, "k_*-l_*"]
+      \arrow[d, phantom, ""{coordinate, name=Z}]
+    & H_n(K)
+      \arrow[dll, "\partial_*", rounded corners,
+        to path={ -- ([xshift=2ex]\tikztostart.east)
+                  |- (Z) [near end]\tikztonodes
+                  -| ([xshift=-2ex]\tikztotarget.west)
+                  -- (\tikztotarget)}] \\
+  & H_{n-1}(L) \arrow[r, "i_*+j_*"]
+    & H_{n-1}(M) \oplus H_{n-1}(N) \arrow[r, "k_*-l_*"]
+    & H_{n-1}(K) \arrow[r]
+    & \cdots
+\end{tikzcd}
+\]
+\[
+\begin{tikzcd}[column sep=3em]
+  \cdots \arrow[r, "i_*+j_*"]
+    & H_0(M) \oplus H_0(N) \arrow[r, "k_*-l_*"]
+    & H_0(K) \arrow[r]
+    & 0
+\end{tikzcd}
+\]
+is exact (where $ \oplus $ is the direct sum of free abelian groups).
+\end{theorem}
+\begin{proof}
+  First we'll show that for each $ n $, the sequence of abelian groups
+  \[
+	  0 \xrightarrow{} C_n(L) \xrightarrow{i_n+j_n} C_n(M)\oplus C_n(N) \xrightarrow{k_n-l_n} C_n(K)\xrightarrow{} 0 
+  \]
+  is exact. Clearly $ i_n $ and $ j_n $ are both injective. Every simplex of $ K $ lies in $ M $ or $ N $ so $ k_n - l_n $ is  surjective. If $ (x,y \in \ker (k_n-l_n) $ then $ k_n(x) = l_n(y) $ so $ x $ and $ y $ are both sums of simplices in both $ M $ and $ N $ so lie in $ L $ and are equal. So the chain is exact. Hence apply the snake lemma and get the result.
+\end{proof}
+\subsection{Continuous Map and Homotopy Invariance}
+In this section we want to show that for each map $ f: |K| \to |L| $ we may associate a homomorphism $ f_*: H_i(K) \to H_i(L) $ even when $ f $ does nto come from a simplicial map and further that if $ f\simeq f' $ then $ f_* = f_*' $.
+\begin{definition}
+	(Contiguous) If $ K $ and $ L $ are simplicial complexes, then we say that $ f,g: K\to L $ are \textit{contiguous} if for all $ \sigma\in K $, $ f(\sigma) $ and $ g(\sigma) $ are faces of some simplex $ \tau \in L $.
+\end{definition}
+\begin{lemma}
+  If $ f,g:K\to L $ are simplicial approximations to the same map then they are contiguous.
+\end{lemma}
+\begin{proof}
+	Suppose $ f,g $ are simplicial approximations to $ F: |K|\to |L| $. If $ x\in \mathrm{int}(\sigma) $ and $ F(x)\in \mathrm{int}(\tau) $ gives that $ f(\sigma) $ is a face of $ \tau $. Similarly $ g(\sigma) $ is a face of $ \tau $.
+\end{proof}
+\begin{lemma}
+  If $ f,g:K\to L $ are contiguous then 
+  \[
+    f_\bullet,g_\bullet: C_\bullet(K) \to C_\bullet(L)
+  \]
+  and induce the same map in the homology.
+\end{lemma}
+\begin{proof}
+	Choose an ordering of vertices of $ K $ by $ \prec $. This represents basis elements of $ C_n(K) $ by ordered simplices $ [a_0,\dots, a_n] $. Define a chain homotopy $ h_\bullet $ by $ h_n: C_n(K) \to C_{n+1}(L) $ on basis elements by
+	\[
+		h_n([a_0,\dots, a_n]) = \sum_{i=0}^n (-1)^i [f(a_0),\dots, f(a_i),g(a_i),\dots, g(a_n)].
+	\]
+	Direct calculation shows that this is a chain homotopy so $ f_\bullet\simeq g_\bullet $.
+\end{proof}
+Let $ K' $ be the barycentric subdivison of a simplicial complex $ K $ and for each vertex $ \hat\sigma\in V_{K'} $ choose a vertex $ a(\hat\sigma) $ of $ \sigma $ to obtain a function $ a:V_{K'} \to V_K $.
+\begin{lemma}
+	The function $ a:V_{K'} \to V_K $ defines a simplicial approximation to the identity map. Furthermore, every simplicial approximation $ g:K'\to K $ to the identity map is of this form.
+\end{lemma}
+\begin{proof}
+	The first claim is that $ \mathrm{St}_{K'}(\hat\sigma) \subseteq \mathrm{St}_K(a(\hat\sigma)) $. To see this, suppose that $ \hat\sigma $ is a vertex of a simplex $ \tau = \langle \hat\sigma_0,\dots, \hat\sigma_p\rangle $ of $ K' $, say $ \hat\sigma = \hat\sigma_i $. Then $ a(\hat\sigma) $ is a vertex of $ \sigma_i $ and hence a vertex of $ \sigma_p $. IN particular $ \mathrm{int}(\tau)\subset \mathrm{int}(\sigma_p) \subset\mathrm{St}_K(a(\hat\sigma)) $, but the open simplices in $ \mathrm{St}_L(g(\hat\sigma)) $ are precisely those whose closure contains $ g(\hat\sigma) $ so $ g(\hat\sigma) $ must be a vertex of $ \sigma $.
+\end{proof}
+Before we continue with the next proposition, we need a tool from homological algebra.
+\begin{theorem} (Four Lemma)
+Consider the following commutative diagrams of abelian groups, each with exact rows.
+\begin{enumerate}
+    \item Suppose we have the diagram
+    \[
+    \begin{tikzcd}
+        B \arrow[r, "\beta"] \arrow[d, "f_B"] & C \arrow[r, "\gamma"] \arrow[d, "f_C"] & D \arrow[r, "\delta"] \arrow[d, "f_D"] & E \arrow[d, "f_E"] \\
+        B' \arrow[r, "\beta'"] & C' \arrow[r, "\gamma'"] & D' \arrow[r, "\delta'"] & E'
+    \end{tikzcd}
+    \]
+    If $f_B$ and $f_D$ are surjective and $f_E$ is injective, then $f_C$ is surjective.
 
+    \item Suppose we have the diagram
+    \[
+    \begin{tikzcd}
+        A \arrow[r, "\alpha"] \arrow[d, "f_A"] & B \arrow[r, "\beta"] \arrow[d, "f_B"] & C \arrow[r, "\gamma"] \arrow[d, "f_C"] & D \arrow[d, "f_D"] \\
+        A' \arrow[r, "\alpha'"] & B' \arrow[r, "\beta'"] & C' \arrow[r, "\gamma'"] & D'
+    \end{tikzcd}
+    \]
+    If $f_B$ and $f_D$ are injective and $f_A$ is surjective, then $f_C$ is injective.
+\end{enumerate}
+\end{theorem}
 
+\begin{proof}
+Both parts follow by diagram chasing.
+\begin{enumerate}
+    \item Let $c' \in C'$. Since $f_D$ is surjective, there exists $d \in D$ with $f_D(d) = \gamma'(c')$. By commutativity and exactness at $D'$,
+    \[
+        f_E(\delta(d)) = \delta'(f_D(d)) = \delta'(\gamma'(c')) = 0.
+    \]
+    As $f_E$ is injective, $\delta(d) = 0$, so by exactness at $D$ there exists $c \in C$ with $\gamma(c) = d$. Then
+    \[
+        \gamma'(f_C(c)) = f_D(\gamma(c)) = f_D(d) = \gamma'(c'),
+    \]
+    so $c' - f_C(c) \in \ker \gamma'$. By exactness at $C'$, there exists $b' \in B'$ with $\beta'(b') = c' - f_C(c)$. Since $f_B$ is surjective, $b' = f_B(b)$ for some $b \in B$. Therefore
+    \[
+        f_C(c + \beta(b)) = f_C(c) + \beta'(f_B(b)) = f_C(c) + c' - f_C(c) = c'.
+    \]
+    Hence $f_C$ is surjective.
 
+    \item Let $c \in C$ with $f_C(c) = 0$. By commutativity,
+    \[
+        f_D(\gamma(c)) = \gamma'(f_C(c)) = 0.
+    \]
+    As $f_D$ is injective, $\gamma(c) = 0$, so by exactness at $C$ there exists $b \in B$ with $\beta(b) = c$. Then
+    \[
+        \beta'(f_B(b)) = f_C(\beta(b)) = f_C(c) = 0,
+    \]
+    so by exactness at $B'$ there exists $a' \in A'$ with $\alpha'(a') = f_B(b)$. Since $f_A$ is surjective, $a' = f_A(a)$ for some $a \in A$. Therefore
+    \[
+        f_B(\alpha(a)) = \alpha'(f_A(a)) = \alpha'(a') = f_B(b).
+    \]
+    As $f_B$ is injective, $\alpha(a) = b$. By exactness at $B$,
+    \[
+        c = \beta(b) = \beta(\alpha(a)) = 0.
+    \]
+    Hence $f_C$ is injective.
+\end{enumerate}
+\end{proof}
+\begin{corollary} (Five Lemma)
+Consider the following commutative diagram of abelian groups with exact rows.
+\[
+\begin{tikzcd}
+    A \arrow[r] \arrow[d, "f_A"] & B \arrow[r] \arrow[d, "f_B"] & C \arrow[r] \arrow[d, "f_C"] & D \arrow[r] \arrow[d, "f_D"] & E \arrow[d, "f_E"] \\
+    A' \arrow[r] & B' \arrow[r] & C' \arrow[r] & D' \arrow[r] & E'
+\end{tikzcd}
+\]
+If $f_B$ and $f_D$ are bijective, $f_A$ is surjective and $f_E$ is injective, then $f_C$ is bijective.
+\end{corollary}
 
-
-
-
-
-
+\begin{proof}
+This follows from the Four Lemma. Applying part (1) to the right-hand three squares shows that $f_C$ is surjective, and applying part (2) to the left-hand three squares shows that $f_C$ is injective. Hence $f_C$ is bijective.
+\end{proof}
 \end{document}
